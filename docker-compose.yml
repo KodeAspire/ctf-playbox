@@ -11,8 +11,9 @@ services:
    volumes:
      - ctfd-data:/var/lib/ctfd
    depends_on:
-     - db
+     - db 
      - cache
+     - db-seed
    networks:
      - ctfdnet
 
@@ -27,6 +28,31 @@ services:
      - db-data:/var/lib/mysql
    networks:
      - ctfdnet
+   healthcheck:
+     test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-u", "root", "-pctfd"]
+     interval: 10s
+     timeout: 5s
+     retries: 5
+
+  db-seed:
+    image: mariadb:10.11
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./seed.sql:/seed.sql:ro
+    networks:
+      - ctfdnet
+    entrypoint: >
+      sh -c "
+        if ! mariadb -h db -u root -pctfd -e 'SELECT 1 FROM ctfd,users LIMIT 1' 2>/dev/null; then
+          echo '[*] Empty database detected. Loading seed.sql...';
+          mariadb -h db -u root -pctfd ctfd < /seed.sql;
+          echo '[+] Seed loaded.';
+        else
+          echo '[*] Database already populated. Skipping seed.';
+        fi
+      "
 
   cache:
     image: redis:7
@@ -36,13 +62,25 @@ services:
     networks:
       - ctfdnet     
 
-  #stage5-linux:
-  #  build: ./challenges/stage5-linux
-  #  restart: unless-stopped
-  #  ports:
-  #    - "2222:22"
-  #  networks:
-  #    - challnet
+
+  stage3-intranet:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+     - "8080:80"
+    volumes:
+     - ./stage3-osint/pages:/usr/share/nginx/html:ro
+    networks:
+     - challnet
+
+  stage5-linux:
+    build: ./challenges/stage5-linux
+    restart: unless-stopped
+    ports:
+      - "2222:22"
+    networks:
+      - challnet
+
 
 volumes:
    ctfd-data:
