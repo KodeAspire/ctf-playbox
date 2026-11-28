@@ -16,15 +16,15 @@ This CTF follows the story of investigating Ms. Rabbit, the replacement manager 
 4. Santhilani W.M.K - Testing criteria, analysis of risks and limitations of projects
 
 
-## :computer: Live Playthrough (Local)
+### :computer: Live Playthrough (Local)
 
 The box is designed to be deployed locally by anyone with Docker.
 
-## Clone the repository
+### Clone the repository
 git clone https://github.com/KodeAspire/ctf-playbox.git
 cd ctf-playbox
 
-## Start the entire environment
+### Start the entire environment
 docker compose up -d
 
 Admin Side - Navigate to http://localhost:8000 in your browser to access the CTFd platform
