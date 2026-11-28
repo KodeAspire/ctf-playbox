@@ -3,7 +3,7 @@
 A fully containerized Capture The Flag (CTF) Play Box designed as part of Module IE3132 - Penetration Testing, Assignment: CTF Play Box Implementation
 
 
-## :mg Overview
+## :mg: Overview
 
 This CTF follows the story of investigating Ms. Rabbit, the replacement manager to Mr. Fish O' Nile, being unable to log in to her company account. The challenge follows six stages with increasing difficulty, guiding the player through a digital forensics and pen testing narrative. 
 
@@ -16,7 +16,7 @@ This CTF follows the story of investigating Ms. Rabbit, the replacement manager 
 4. Santhilani W.M.K - Testing criteria, analysis of risks and limitations of projects
 
 
-## Live Playthrough (Local)
+## :computer: Live Playthrough (Local)
 
 The box is designed to be deployed locally by anyone with Docker.
 
@@ -30,7 +30,7 @@ docker compose up -d
 Admin Side - Navigate to http://localhost:8000 in your browser to access the CTFd platform
 Player Side - check IP address of your machine. Navigate to http://<ip>:8000 in browser to access the CTFd platform
 
-## Requirements
+## :clipboard: Requirements
 
 Docker Engine 24.0 or later
 Docker Compose v2.0 or later
@@ -39,7 +39,7 @@ Docker Compose v2.0 or later
 Linux, macOS, or Windows (with Docker Desktop)
 No external dependencies or internet access is required once images are pulled.
 
-## Quick Start
+## :rocket: Quick Start
 
 git clone <REPO_URL>
 cd ctf-playbox
@@ -47,7 +47,7 @@ docker compose up -d
 Navigate to http://localhost:8000 in a browser.
 Click Register and create an account. You will be dropped into the first stage.
 
-## Services
+## :globe_with_meridians: Services
 
 Service	Network	Purpose	Port
 ctfd	ctfdnet	CTF platform	8000 (host)
@@ -69,12 +69,12 @@ The Stage 3 intranet server cannot reach the platform.
 Even if a player fully compromises the challenge container, they cannot pivot to the CTF platform.
 Firewall
 
-## Host Firewall (UFW) to restrict inbound traffic.
+## :fire: Host Firewall (UFW) to restrict inbound traffic.
 
 sudo ufw status
 Expected rules:
 
-## Port	Purpose
+## :lock: Port Purpose
 22/tcp	Admin SSH (optional — disable if managing via console)
 8000/tcp	CTFd platform
 8080/tcp	Stage 3 intranet
@@ -83,7 +83,7 @@ All other ports are denied by default.
 
 Note on Docker and UFW: Docker manipulates iptables directly and can bypass UFW rules for published container ports. Only ports explicitly published in docker-compose.yml should be considered exposed. The rules above ensure the host's own services (SSH, etc.) remain protected.
 
-## Challenge Progression
+## :video_game: Challenge Progression
 
 Six stages across six cybersecurity domains, with a shared narrative.
 
@@ -97,7 +97,7 @@ Six stages across six cybersecurity domains, with a shared narrative.
 
 Stages unlock sequentially. Each flag is formatted as FLAG{...}.
 
-## Administration & Automation Scripts
+## :gear: Administration & Automation Scripts
 
 This repository contains built-in Bash automation scripts for platform management and health checks.
 
@@ -110,7 +110,7 @@ This repository contains built-in Bash automation scripts for platform managemen
     Database seeding status.
     Network isolation (conforms Stage 5 cannot resolve the CTFd container)
 
-## Troubleshooting
+## :hammer_and_wrench: Troubleshooting
 
 Port already in use (8000, 8080, 2222)
 Stop the conflicting service on your host machine, or modify the published ports in docker-compose.yml
@@ -126,7 +126,7 @@ If write access is not properly received by CTFd service,
 
 docker compose restart ctfd 
 
-## Security Controls Implemented 
+## :shield: Security Controls Implemented 
 
 Network Isolation: Separate Docker bridge networks (ctfdnet / challnet).
 
@@ -138,7 +138,7 @@ Evidence Integrity: SHA-256 hash manifests provided to players for forensics sta
 
 Privilege Separation: Challenge containers run with limited privileges (e.g., a low-privilege investigator user in Stage 5).
 
-## Acknowledgments
+## :star2: Acknowledgments
 
 CTFd — CTF platform (https://github.com/CTFd/CTFd)
 MariaDB — database
