@@ -3,7 +3,7 @@
 A fully containerized Capture The Flag (CTF) Play Box designed as part of Module IE3132 - Penetration Testing, Assignment: CTF Play Box Implementation
 
 
-## :mg: Overview
+## :mag: Overview
 
 This CTF follows the story of investigating Ms. Rabbit, the replacement manager to Mr. Fish O' Nile, being unable to log in to her company account. The challenge follows six stages with increasing difficulty, guiding the player through a digital forensics and pen testing narrative. 
 
