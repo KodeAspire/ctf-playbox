@@ -49,20 +49,15 @@ Click Register and create an account. You will be dropped into the first stage.
 
 ## :globe_with_meridians: Services
 
-| Service | Network	| Purpose | Port |
-| --- | --- | --- | --- |
-|ctfd | ctfdnet | CTF platform | 8000 (host) |
-| --- | --- | --- | --- |
-| db | ctfdnet | MariaDB (challenges, users, flags) | internal |
-| --- | --- | --- | --- |
-| cache | ctfdnet | Redis (session cache) | internal |
-| --- | --- | --- | --- |
-| db-seed | ctfdnet | One-shot seeder — loads seed.sql on first boot | none |
-| --- | --- | --- | --- |
-| stage5-linux | challnet |	SSH Linux challenge container | 2222 (host) |
-| --- | --- | --- | --- |
-| stage3-intranet | challnet | Nginx serving Stage 3 HTML pages | 8080 (host) |
-
+| Service | Network | Purpose | Port |
+| :--- | :--- | :--- | :--- |
+| `ctfd` | ctfdnet | CTF platform | 8000 (host) |
+| `db` | ctfdnet | MariaDB (challenges, users, flags) | internal |
+| `cache` | ctfdnet | Redis (session cache) | internal |
+| `db-seed` | ctfdnet | One-shot seeder | none |
+| &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+| `stage5-linux` | challnet | SSH Linux challenge container | 2222 (host) |
+| `stage3-intranet` | challnet | Nginx serving Stage 3 pages | 8080 (host) |
 
 #### Network Segmentation
 
