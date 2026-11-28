@@ -64,7 +64,7 @@ CREATE TABLE `awards` (
   KEY `awards_ibfk_2` (`user_id`),
   CONSTRAINT `awards_ibfk_1` FOREIGN KEY (`team_id`) REFERENCES `teams` (`id`) ON DELETE CASCADE,
   CONSTRAINT `awards_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -74,7 +74,12 @@ CREATE TABLE `awards` (
 LOCK TABLES `awards` WRITE;
 /*!40000 ALTER TABLE `awards` DISABLE KEYS */;
 INSERT INTO `awards` VALUES
-(1,3,NULL,'Hint 1','Hint for CASE FILE Stage 0001 - \"The Altered ID\"','2026-10-10 17:02:50.701136',0,'hints',NULL,NULL,'standard');
+(1,3,NULL,'Hint 1','Hint for CASE FILE Stage 0001 - \"The Altered ID\"','2026-10-10 17:02:50.701136',0,'hints',NULL,NULL,'standard'),
+(2,3,NULL,'Hint 13','Hint for CASE FILE Stage 0005 - \"The Forgotten Permission\"','2026-11-27 18:57:23.811311',0,'hints',NULL,NULL,'standard'),
+(3,3,NULL,'Hint 14','Hint for CASE FILE Stage 0005 - \"The Forgotten Permission\"','2026-11-27 18:57:28.828192',-10,'hints',NULL,NULL,'standard'),
+(4,3,NULL,'Hint 15','Hint for CASE FILE Stage 0005 - \"The Forgotten Permission\"','2026-11-27 18:57:58.657809',-14,'hints',NULL,NULL,'standard'),
+(5,3,NULL,'Hint 4','Hint for CASE FILE Stage 0003 - \"Who is Lizard?\"','2026-11-28 01:21:18.779301',0,'hints',NULL,NULL,'standard'),
+(6,3,NULL,'Hint 5','Hint for CASE FILE Stage 0003 - \"Who is Lizard?\"','2026-11-28 01:21:23.872841',-6,'hints',NULL,NULL,'standard');
 /*!40000 ALTER TABLE `awards` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -170,13 +175,13 @@ CREATE TABLE `challenges` (
 LOCK TABLES `challenges` WRITE;
 /*!40000 ALTER TABLE `challenges` DISABLE KEYS */;
 INSERT INTO `challenges` VALUES
-(1,'CASE FILE Stage 0001 - \"The Altered ID\"','It\'s Ms. Fluffy Rabbit\'s first day at Nile Technologies.\r\n\r\nShe was hired as an R&D Analyst, replacing someone who left the company under... unfriendly circumstances. But her first day has not gone to plan. When she tries to log in to her brand-new company account, the system refuses her. A notification politely informs her:\r\n\r\n** \"Company policy does not permit more than one credential change within a one-hour window. Please try again later.\"\r\n**\r\n\r\nFluffy hasn\'t changed her credentials. She hasn\'t even logged in yet.\r\n\r\nShe calls Support Services. Mr. Joy, checks the records and confirms that a credential change was requested against her account just minutes before she arrived. It was approved. And it wasn\'t her.\r\n\r\nSupport escalates the case to you.\r\n\r\nYou are an investigator with Nile Technologies\' IT Security\r\nDivision (ITSD). Your first job is simple, but it matters:\r\n\r\n*   Someone submitted a photo of Fluffy\'s company ID as part of  the credential change process.\r\n*   That photo is now sitting in front of you.\r\n*   Something about it doesn\'t add up.\r\n\r\n\r\n**  YOUR TASK**\r\n\r\nExamine the ID image attached to this case file. It may not be the innocent photo it appears to be.\r\n\r\n** Objective **\r\n*  Inspect the provided image and its metadata.\r\n*  Determine whether it has been modified.\r\n*  Recover any hidden content inside it.\r\n\r\n*** Suggested Tools ***\r\n* ExifTool   ΓÇö for reading image metadata.\r\n* Steghide   ΓÇö for inspecting and extracting hidden data.\r\n\r\n**Flag Format**\r\nFLAG{...}\r\n\r\n** Note **\r\nHints are available above. The first one is free.',0,50,'Steganography','standard','visible','{\"prerequisites\": [2], \"anonymize\": false}',NULL,3,NULL,'any',NULL,NULL,NULL,'static',0),
-(2,'Welcome to Operation: Rabbit!','\r\n**  NILE TECHNOLOGIES ΓÇö IT SECURITY DIVISION\r\n  WELCOME, INVESTIGATOR**\r\n\r\nYou\'ve been assigned to a live case.\r\n\r\nMs. Fluffy Rabbit, a new R&D Analyst at Nile Technologies, arrived for her first day of work ΓÇö only to find that she cannot log in to\r\nher company account. Someone changed her credentials before she even sat down at her desk. She never requested it.\r\n\r\nSupport Services confirmed the change was approved this morning. ITSD has flagged the incident as suspicious, and the case is now\r\nin your hands.\r\n\r\nThe investigation will take you through six stages across steganography, cryptography, OSINT, digital forensics, Linux system security, and network analysis. Each stage reveals part of the story ΓÇö and the next.\r\n\r\nSolving this welcome briefing grants you **60 points** as your\r\ninitial investigation budget.\r\n\r\nUse them wisely ΓÇö hints in later stages cost points, and the\r\nfinal scoreboard rewards efficiency.\r\n\r\n**  READY TO BEGIN?**\r\n\r\nSubmit the flag below to acknowledge your briefing and receive your funds. Then open **Stage 1: The Altered ID** to start the\r\ninvestigation.\r\n\r\nFLAG{stgae_0_inestigator_welcome}\r\n\r\nGood luck! The clock is ticking....',0,60,'Introduction','standard','visible',NULL,NULL,1,NULL,'any',NULL,NULL,NULL,'static',0),
-(3,'CASE FILE Stage 0002 - The Lizard Cipher','The ID image was hiding something after all!\r\n\r\nEmbedded inside it was a message, and inside that message was a name:\r\n\r\n**Leopold Lizard.**\r\n\r\nMr. Lizard works at Nile Technologies. He was present during Fluffy\'s onboarding and helped introduce her to the company\'s systems. Whether that means anything yet, you don\'t know. But it puts him on the list.\r\n\r\nThe hidden message also left behind a second string. A block of letters and numbers that doesn\'t read as plain English. Lizard didn\'t leave it there by accident. He wanted someone to find it. He also wanted that someone to work for it.\r\n\r\n**YOUR TASK**\r\n\r\nDecode the attached message. Recover what Lizard was hiding.\r\n\r\n**Objective**\r\n* Examine the provided encoded message.\r\n* Identify the encoding used.\r\n* Decode it, then reverse the classical cipher protecting it.\r\n* Extract the flag.\r\n\r\n**Suggested Tools**\r\n* CyberChef  - a browser-based decoding tool. No install needed.\r\n* Python 3  -  if you prefer to script the decode.\r\n\r\n**Flag Format**\r\nFLAG{...}\r\n\r\n**Note**\r\nHints are available above.',0,50,'Cryptography','standard','visible','{\"prerequisites\": [1, 2], \"anonymize\": false}',NULL,4,NULL,'any',NULL,NULL,NULL,'static',0),
-(4,'CASE FILE Stage 0003 - \"Who is Lizard?\"','Leopold Lizard keeps appearing.\r\n\r\nHe works at Nile Technologies. He was present during Fluffy\'s onboarding. He helped introduce her to the company\'s systems. And\r\nhe had access to the accounts and records that made the credential change possible.\r\n\r\nNone of it proves anything on its own. But it\'s enough to make him a person of interest.\r\n\r\nNow you need to know who he actually is. What\'s his role? What projects has he worked on? What\'s his relationship with Fluffy? Is there a reason for him to want her account?\r\n\r\nThe company maintains an internal employee portal. Profiles, project listings, onboarding records, and more,  all in one place. It\'s not elegant, but it\'s what you have. \r\n\r\n**YOUR TASK**\r\n\r\nInvestigate the company intranet. Identify Lizard, his role, his history, and any records tied to him.\r\n\r\n**Objective**\r\nBrowse the company intranet portal.\r\nLocate Lizard\'s employee profile.\r\nCorrelate his profile, project history, and connections to Fluffy.\r\nFind the hidden record that reveals the flag.\r\n\r\n**Suggested Tools**\r\n A web browser.\r\n\r\n**Intranet URL**\r\nhttp://<ubuntu-ip>:8080\r\n\r\n**Flag Format**\r\nFLAG{...}\r\n\r\n**Note**\r\nHints are available above.',0,50,'OSINT / Reconnaissance','standard','visible','{\"prerequisites\": [1, 2, 3], \"anonymize\": false}',NULL,5,NULL,'any',NULL,NULL,NULL,'static',0),
-(5,'CASE FILE Stage 0004 - \"The Onboarding Evidence\"','You\'ve confirmed it. Leopold Lizard downloaded a copy of Fluffy Rabbit\'s identification document during her onboarding session.\r\n\r\nBut \"Lizard did it\" isn\'t enough for a case file. You need evidence. Timestamps. A trail. Proof that holds up under review.\r\n\r\nThe forensics team pulled a snapshot of the onboarding portal for the relevant period. Three pieces of evidence landed on your desk:\r\n\r\n*    A file access record\r\n*    An authentication log\r\n*    Case notes from the forensics team\r\n\r\nCross-reference them. Find the trail. Build the case.\r\n\r\n**YOUR TASK**\r\n\r\nAnalyze the evidence and answer:\r\n\r\n* Which user downloaded the target file?\r\n* What was the filename?\r\n* At what exact UTC timestamp did the download occur?\r\n* What is the associated case identifier?**\r\n\r\n**Objective**\r\n* Examine the CSV, log, and case notes.\r\n* Correlate the events across sources to build a timeline.\r\n* Identify the responsible user, the target file, the timestamp, and the case identifier.\r\n* Assemble the findings into the flag.\r\n\r\n**Suggested Tools**\r\n* Any text editor or spreadsheet tool.\r\n* Command-line utilities.\r\n\r\n**Evidence Files**\r\nDownload from the links below.\r\n\r\n**Flag Format**\r\nFLAG{...}\r\n\r\n**Note**\r\nHints are available above.',0,60,'Digital Forensics ','standard','hidden','{\"prerequisites\": [1, 2, 3, 4], \"anonymize\": false}',NULL,NULL,NULL,'any',NULL,NULL,NULL,'static',0),
-(6,'CASE FILE Stage 0005 - \"The Forgotten Permission\"','Lizard downloaded the ID. That part is confirmed.\r\n\r\nBut how did he still have access?\r\n\r\nHis account was active. His login worked. But this was an onboarding record. Those live behind restricted project storage. Lizard wasn\'t part of the current onboarding team. He shouldn\'t have been able to reach it. \r\nDigging through the HR system, you find it. Lizard used to be on a project called \"legacy_proj.\" That project ended six months ago. But nobody removed him from its group. \r\n\r\nThe access was never revoked. And that stale membership is what let him walk straight into the onboarding evidence.\r\n\r\nThe onboarding server is still running. You\'ve been given SSH access as a low-privilege investigator account. Find out how far Lizard\'s leftover privileges actually reach.\r\n\r\n**YOUR TASK**\r\n\r\nSSH into the challenge container. Investigate Lizard\'s access,\r\nidentify the stale group membership, and use it to read the\r\nrestricted onboarding evidence file.\r\n\r\n**Objective**\r\n* Log in as the investigator.\r\n* Examine what sudo permissions you have.\r\n* Determine how to act as Lizard.\r\n* Identify the legacy_proj group and its files.\r\n* Read the restricted onboarding evidence.\r\n* Extract the flag.\r\n\r\n**SSH Access**\r\nHost:     192.168.188.128\r\nPort:     2222\r\nUser:     investigator\r\nPassword: investigator123\r\n\r\nCommand:\r\nssh investigator@192.168.188.128 -p 2222\r\n\r\n**Suggested Tools**\r\n* SSH client\r\n* Linux terminal / Bash\r\n\r\n**Flag Format**\r\nFLAG{...}\r\n\r\n**Note**\r\nHints are available above.',0,80,'Linux / System Security','standard','visible','{\"prerequisites\": [1, 2, 3, 4, 5], \"anonymize\": false}','ssh inestigator@<ubuntu-ip> -p 2222   , Password: investigator123',7,NULL,'any',NULL,NULL,NULL,'static',0),
-(7,'CASE FILE Stage 0006 - \"The Final Trace\"','Lizard\'s access has been confirmed. The stale group membership has been documented. The onboarding evidence was downloaded. But there\'s one question the case file can\'t answer yet:\r\n\r\n**Where did the data go?**\r\n\r\nYou have Lizard\'s trail up to the point of download. What you don\'t have is what happened after. Somewhere between the download and now, Fluffy\'s ID left the company. If you can trace the outbound transfer, you can link the data to its destination and close the case.\r\n\r\nITSD pulled a network capture from the server Rabbit\'s account had access to, covering the exact window in which the credential change occurred. Somewhere in that capture is the transaction you need.\r\n\r\n**YOUR TASK**\r\n\r\n**Analyze the packet capture. Identify:**\r\n\r\n* The suspicious network conversation.\r\n* The application-level transfer identifier.\r\n* The transferred filename.\r\n* The intended destination.\r\n\r\n**Objective**\r\n* Open the capture in Wireshark.\r\n* Review conversations and TCP traffic.\r\n* Identify the suspicious destination and service.\r\n* Follow the TCP stream to inspect application data.\r\n* Record the requested values.\r\n* Assemble the findings into the flag.\r\n\r\n**Suggested Tools**\r\nWireshark\r\n\r\n**Evidence File**\r\nDownload rabbit_traffic.pcap from the link below.\r\n\r\n**Flag Format**\r\nFLAG{...}\r\n\r\n**Note**\r\nHints are available above.\r\n\r\n**Safety**\r\nThis capture contains synthetic, offline-generated training traffic. It does not represent a real incident and does not require external network access.',0,54,'Networking','standard','hidden','{\"prerequisites\": [1, 2, 3, 4, 5, 6], \"anonymize\": false}',NULL,NULL,NULL,'any',NULL,NULL,NULL,'static',0);
+(1,'CASE FILE Stage 0001 - \"The Altered ID\"','It\'s Ms. Fluffy Rabbit\'s first day at Nile Technologies.\r\n\r\nShe was hired as an R&D Analyst, replacing someone who left the company under... unfriendly circumstances. But her first day has not gone to plan. When she tries to log in to her brand-new company account, the system refuses her. A notification politely informs her:\r\n\r\n**\"Company policy does not permit more than one credential change within a one-hour window. Please try again later.\"**\r\n\r\nFluffy hasn\'t changed her credentials. She hasn\'t even logged in yet.\r\n\r\nShe calls Support Services. Mr. Joy, checks the records and confirms that a credential change was requested against her account just minutes before she arrived. It was approved. And it wasn\'t her.\r\n\r\nSupport escalates the case to you.\r\n\r\nYou are an investigator with Nile Technologies\' IT Security\r\nDivision (ITSD). Your first job is simple, but it matters:\r\n\r\n*   Someone submitted a photo of Fluffy\'s company ID as part of  the credential change process.\r\n*   That photo is now sitting in front of you.\r\n*   Something about it doesn\'t add up.\r\n\r\n\r\n**YOUR TASK**\r\n\r\nExamine the ID image attached to this case file. It may not be the innocent photo it appears to be.\r\n\r\n**Objective**\r\n*  Inspect the provided image and its metadata.\r\n*  Determine whether it has been modified.\r\n*  Recover any hidden content inside it.\r\n\r\n***Suggested Tools***\r\n* ExifTool: for reading image metadata.\r\n* Steghide: for inspecting and extracting hidden data.\r\n\r\n**Flag Format**\r\nFLAG{...}\r\n\r\n**Note**\r\nHints are available above. The first one is free.',0,15,'Steganography','standard','visible','{\"prerequisites\": [2], \"anonymize\": false}',NULL,3,NULL,'any',NULL,NULL,NULL,'static',0),
+(2,'Welcome to Operation: Rabbit!','**--NILE TECHNOLOGIES ΓÇö IT SECURITY DIVISION--**\r\n\r\n **WELCOME, INVESTIGATOR!**\r\n\r\nYou\'ve been assigned to a live case.\r\n\r\nMs. Fluffy Rabbit, a new R&D Analyst at Nile Technologies, arrived for her first day of work only to find that she cannot log in to\r\nher company account. Someone changed her credentials before she even sat down at her desk. She never requested it.\r\n\r\nSupport Services confirmed the change was approved this morning. ITSD has flagged the incident as suspicious, and the case is now\r\nin your hands.\r\n\r\nThe investigation will take you through six stages across steganography, cryptography, OSINT, digital forensics, Linux system security, and network analysis. Each stage reveals part of the story and the next.\r\n\r\nSolving this welcome briefing grants you **10 points** as your\r\ninitial investigation budget.\r\n\r\nUse them wisely hints in later stages cost points, and the\r\nfinal scoreboard rewards efficiency.\r\n\r\n**READY TO BEGIN?**\r\n\r\nSubmit the flag below to acknowledge your briefing and receive your funds. Then open **Stage 1: The Altered ID** to start the\r\ninvestigation.\r\n\r\nFLAG{stage_0_investigator_welcome}\r\n\r\nGood luck! The clock is ticking....',0,10,'Introduction','standard','visible',NULL,NULL,1,NULL,'any',NULL,NULL,NULL,'static',0),
+(3,'CASE FILE Stage 0002 - The Lizard Cipher','The ID image was hiding something after all!\r\n\r\nEmbedded inside it was a message, and inside that message was a name:\r\n\r\n**Leopold Lizard.**\r\n\r\nMr. Lizard works at Nile Technologies. He was present during Fluffy\'s onboarding and helped introduce her to the company\'s systems. Whether that means anything yet, you don\'t know. But it puts him on the list.\r\n\r\nThe hidden message also left behind a second string. A block of letters and numbers that doesn\'t read as plain English. Lizard didn\'t leave it there by accident. He wanted someone to find it. He also wanted that someone to work for it.\r\n\r\n**YOUR TASK**\r\n\r\nDecode the attached message. Recover what Lizard was hiding.\r\n\r\n**Objective**\r\n* Examine the provided encoded message.\r\n* Identify the encoding used.\r\n* Decode it, then reverse the classical cipher protecting it.\r\n* Extract the flag.\r\n\r\n**Suggested Tools**\r\n* CyberChef  - a browser-based decoding tool. No install needed.\r\n* Python 3  -  if you prefer to script the decode.\r\n\r\n**Flag Format**\r\nFLAG{...}\r\n\r\n**Note**\r\nHints are available above.',0,20,'Cryptography','standard','visible','{\"prerequisites\": [1, 2], \"anonymize\": false}',NULL,4,NULL,'any',NULL,NULL,NULL,'static',0),
+(4,'CASE FILE Stage 0003 - \"Who is Lizard?\"','Leopold Lizard keeps appearing.\r\n\r\nHe works at Nile Technologies. He was present during Fluffy\'s onboarding. He helped introduce her to the company\'s systems. And\r\nhe had access to the accounts and records that made the credential change possible.\r\n\r\nNone of it proves anything on its own. But it\'s enough to make him a person of interest.\r\n\r\nNow you need to know who he actually is. What\'s his role? What projects has he worked on? What\'s his relationship with Fluffy? Is there a reason for him to want her account?\r\n\r\nThe company maintains an internal employee portal. Profiles, project listings, onboarding records, and more,  all in one place. It\'s not elegant, but it\'s what you have. \r\n\r\n**YOUR TASK**\r\n\r\nInvestigate the company intranet. Identify Lizard, his role, his history, and any records tied to him.\r\n\r\n**Objective**\r\nBrowse the company intranet portal.\r\nLocate Lizard\'s employee profile.\r\nCorrelate his profile, project history, and connections to Fluffy.\r\nFind the hidden record that reveals the flag.\r\n\r\n**Suggested Tools**\r\n A web browser.\r\n\r\n**Intranet URL**\r\nhttp://<ubuntu-ip>:8080\r\n\r\n**Flag Format**\r\nFLAG{...}\r\n\r\n**Note**\r\nHints are available above.',0,25,'OSINT / Reconnaissance','standard','visible','{\"prerequisites\": [1, 2, 3], \"anonymize\": false}',NULL,5,NULL,'any',NULL,NULL,NULL,'static',0),
+(5,'CASE FILE Stage 0004 - \"The Onboarding Evidence\"','You\'ve confirmed it. Leopold Lizard downloaded a copy of Fluffy Rabbit\'s identification document during her onboarding session.\r\n\r\nBut \"Lizard did it\" isn\'t enough for a case file. You need evidence. Timestamps. A trail. Proof that holds up under review.\r\n\r\nThe forensics team pulled a snapshot of the onboarding portal for the relevant period. Three pieces of evidence landed on your desk:\r\n\r\n*    A file access record\r\n*    An authentication log\r\n*    Case notes from the forensics team\r\n\r\nCross-reference them. Find the trail. Build the case.\r\n\r\n**YOUR TASK**\r\n\r\nAnalyze the evidence and answer:\r\n\r\n* Which user downloaded the target file?\r\n* What was the filename?\r\n* At what exact UTC timestamp did the download occur?\r\n* What is the associated case identifier?**\r\n\r\n**Objective**\r\n* Examine the CSV, log, and case notes.\r\n* Correlate the events across sources to build a timeline.\r\n* Identify the responsible user, the target file, the timestamp, and the case identifier.\r\n* Assemble the findings into the flag.\r\n\r\n**Suggested Tools**\r\n* Any text editor or spreadsheet tool.\r\n* Command-line utilities.\r\n\r\n**Evidence Files**\r\nDownload from the links below.\r\n\r\n**Flag Format**\r\nFLAG{[username]_[file_keyword]_[timestamp]_[case_id]}\r\n\r\n**Note**\r\nHints are available above.',0,30,'Digital Forensics ','standard','visible','{\"prerequisites\": [1, 2, 3, 4], \"anonymize\": false}',NULL,NULL,NULL,'any',NULL,NULL,NULL,'static',0),
+(6,'CASE FILE Stage 0005 - \"The Forgotten Permission\"','Lizard downloaded the ID. That part is confirmed.\r\n\r\nBut how did he still have access?\r\n\r\nHis account was active. His login worked. But this was an onboarding record. Those live behind restricted project storage. Lizard wasn\'t part of the current onboarding team. He shouldn\'t have been able to reach it. \r\nDigging through the HR system, you find it. Lizard used to be on a project called \"legacy_proj.\" That project ended six months ago. But nobody removed him from its group. \r\n\r\nThe access was never revoked. And that stale membership is what let him walk straight into the onboarding evidence.\r\n\r\nThe onboarding server is still running. You\'ve been given SSH access as a low-privilege investigator account. Find out how far Lizard\'s leftover privileges actually reach.\r\n\r\n**YOUR TASK**\r\n\r\nSSH into the challenge container. Investigate Lizard\'s access,\r\nidentify the stale group membership, and use it to read the\r\nrestricted onboarding evidence file.\r\n\r\n**Objective**\r\n* Log in as the investigator.\r\n* Examine what sudo permissions you have.\r\n* Determine how to act as Lizard.\r\n* Identify the legacy_proj group and its files.\r\n* Read the restricted onboarding evidence.\r\n* Extract the flag.\r\n\r\n**SSH Access**\r\nHost:     192.168.188.128\r\nPort:     2222\r\nUser:     investigator\r\nPassword: investigator123\r\n\r\nCommand:\r\nssh investigator@192.168.188.128 -p 2222\r\n\r\n**Suggested Tools**\r\n* SSH client\r\n* Linux terminal / Bash\r\n\r\n**Flag Format**\r\nFLAG{...}\r\n\r\n**Note**\r\nHints are available above.',0,35,'Linux / System Security','standard','visible','{\"prerequisites\": [1, 2, 3, 4, 5], \"anonymize\": false}','ssh inestigator@<ubuntu-ip> -p 2222   , Password: investigator123',7,NULL,'any',NULL,NULL,NULL,'static',0),
+(7,'CASE FILE Stage 0006 - \"The Final Trace\"','Lizard\'s access has been confirmed. The stale group membership has been documented. The onboarding evidence was downloaded. But there\'s one question the case file can\'t answer yet:\r\n\r\n**Where did the data go?**\r\n\r\nYou have Lizard\'s trail up to the point of download. What you don\'t have is what happened after. Somewhere between the download and now, Fluffy\'s ID left the company. If you can trace the outbound transfer, you can link the data to its destination and close the case.\r\n\r\nITSD pulled a network capture from the server Rabbit\'s account had access to, covering the exact window in which the credential change occurred. Somewhere in that capture is the transaction you need.\r\n\r\n**YOUR TASK**\r\n\r\n**Analyze the packet capture. Identify:**\r\n\r\n* The suspicious network conversation.\r\n* The application-level transfer identifier.\r\n* The transferred filename.\r\n* The intended destination.\r\n\r\n**Objective**\r\n* Open the capture in Wireshark.\r\n* Review conversations and TCP traffic.\r\n* Identify the suspicious destination and service.\r\n* Follow the TCP stream to inspect application data.\r\n* Record the requested values.\r\n* Assemble the findings into the flag.\r\n\r\n**Suggested Tools**\r\nWireshark\r\n\r\n**Evidence File**\r\nDownload rabbit_traffic.pcap from the link below.\r\n\r\n**Flag Format**\r\nFLAG{...}\r\n\r\n**Note**\r\nHints are available above.\r\n\r\n**Safety**\r\nThis capture contains synthetic, offline-generated training traffic. It does not represent a real incident and does not require external network access.',0,45,'Networking','standard','visible','{\"prerequisites\": [1, 2, 3, 4, 5, 6], \"anonymize\": false}',NULL,NULL,NULL,'any',NULL,NULL,NULL,'static',0);
 /*!40000 ALTER TABLE `challenges` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -232,7 +237,7 @@ CREATE TABLE `config` (
   `key` text DEFAULT NULL,
   `value` text DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -248,7 +253,7 @@ INSERT INTO `config` VALUES
 (4,'ctf_description','Credential Alteration Investigation'),
 (5,'user_mode','users'),
 (6,'ctf_theme','core'),
-(7,'theme_header','<style id=\"theme-color\">\n:root {--theme-color: #96a2fd;}\n.navbar{background-color: var(--theme-color) !important;}\n.jumbotron{background-color: var(--theme-color) !important;}\n</style>\n'),
+(7,'theme_header','<style id=\"theme-color\">\r\n:root {--theme-color: #0C1487;}\r\n.navbar{background-color: var(--theme-color) !important;}\r\n.jumbotron{background-color: var(--theme-color) !important;}\r\n</style>\r\n'),
 (8,'start',''),
 (9,'end',''),
 (10,'freeze',NULL),
@@ -267,8 +272,11 @@ INSERT INTO `config` VALUES
 (23,'mail_password',NULL),
 (24,'mail_useauth',NULL),
 (25,'setup','1'),
-(26,'version_latest',NULL),
-(27,'next_update_check','1791757425');
+(26,'version_latest','https://github.com/CTFd/CTFd/releases/tag/3.8.9'),
+(27,'next_update_check','1795875558'),
+(28,'ctf_logo','a5b6f76f2fda923833985d68fb9f25cf/L1_Edited_Edited.png'),
+(29,'theme_footer',''),
+(30,'theme_settings','');
 /*!40000 ALTER TABLE `config` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -383,7 +391,7 @@ CREATE TABLE `files` (
   CONSTRAINT `files_ibfk_1` FOREIGN KEY (`challenge_id`) REFERENCES `challenges` (`id`) ON DELETE CASCADE,
   CONSTRAINT `files_ibfk_2` FOREIGN KEY (`page_id`) REFERENCES `pages` (`id`),
   CONSTRAINT `files_ibfk_3` FOREIGN KEY (`solution_id`) REFERENCES `solutions` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -393,21 +401,22 @@ CREATE TABLE `files` (
 LOCK TABLES `files` WRITE;
 /*!40000 ALTER TABLE `files` DISABLE KEYS */;
 INSERT INTO `files` VALUES
-(1,'challenge','2ae346dcda3c5fcb8440a0216cf11f3e/rabbit_id.jpg',1,NULL,'d4ff7147cdd554a9b6f817a7b030e4d163b5162a',NULL),
-(2,'challenge','372382fa22353f7a051fc85b9a6e3554/encoded_message.txt',3,NULL,'5df08a1befea74b858134d0393fd2557882f84cb',NULL),
-(3,'challenge','2d75e22428f844ba6181ab83eff95d5b/employees.html',4,NULL,'1ad1cbd17f0381cb7f13e3809f48005ec8ddd121',NULL),
-(4,'challenge','1a0e0f296e5ed53ca7f8c1da3e77fd53/index.html',4,NULL,'d03852e700e6135cd170fa94989c42728375ad73',NULL),
-(5,'challenge','d683e7290e069c9505ba212378869b7e/lizard.html',4,NULL,'ea572004ae7b61de65c17f0b55fdc43de0cff4b2',NULL),
-(6,'challenge','032575c06b56b65e1407b8b20b7a5b0f/onboarding.html',4,NULL,'c06b87d8f6dbc6e205850e5a782a093cff256646',NULL),
-(7,'challenge','8410b6d62c6b853f57df95a2651212ec/projects.html',4,NULL,'9a6a9b3220c0fbaf335e493545f3820c6b2262e7',NULL),
-(8,'challenge','320932e16673f31b750f719f4aa1caa7/rabbit.html',4,NULL,'56d23eada36167e7ed47824541815a91e64f8939',NULL),
-(9,'challenge','18c22818608a9676fb19d2d4ca583b15/style.css',4,NULL,'1b9cb542c44caddb26b9f3becf3e8734468ec1f1',NULL),
-(10,'challenge','a24989835e66af2d8523e27b37baf6aa/LZ-042.html',4,NULL,'544f9fa4070e625ab08f8364f05aeac9a4b6256a',NULL),
-(11,'challenge','02c761b33cef28813710f37348c937a0/authentication.log',5,NULL,'e7c27b2a3f5983946cbb7bab447d924db23ab985',NULL),
-(12,'challenge','dd5284c1c499d260b7f572514c0ec077/case_notes.txt',5,NULL,'8fdcec2ac41a402cd36fd9ba57e8f160c853bccd',NULL),
-(13,'challenge','5424ea1d1f030ca893ae0a983d548c19/file_access.csv',5,NULL,'b5f43cdef5a51ca049528cadfa8e027f9fda79da',NULL),
-(14,'challenge','50820c86d38ce2973395fe4184e77f4d/SHA256SUMS.json',5,NULL,'d7315f50a2c75afe2076fa00c010d53705913436',NULL),
-(15,'challenge','dcc316cc0c6aa24c0a5e0cc125d6d673/rabbit_traffic.pcap',7,NULL,'1fdf372333b646cb67789802e651445a11d3a069',NULL);
+(16,'standard','a5b6f76f2fda923833985d68fb9f25cf/L1_Edited_Edited.png',NULL,NULL,'8e64a9779c9f032e6701f395b28665f44fa93dd7',NULL),
+(17,'challenge','b75bd7ba83ffd49d99b5a093ca466476/rabbit_id.jpg',1,NULL,'1abedf277558c945565367e132b81ff72f10560c',NULL),
+(18,'challenge','c3ca5783772f48ee9e4bf80e8ba06197/encoded_message.txt',3,NULL,'5df08a1befea74b858134d0393fd2557882f84cb',NULL),
+(19,'challenge','28b9925dc311adf1aa5fbaa205ae3316/employees.html',4,NULL,'1ad1cbd17f0381cb7f13e3809f48005ec8ddd121',NULL),
+(20,'challenge','0eab58103a0ca6a4cee475f303fbca18/index.html',4,NULL,'d03852e700e6135cd170fa94989c42728375ad73',NULL),
+(21,'challenge','f1b84f4778596e52b360149e3ffa84c9/lizard.html',4,NULL,'ea572004ae7b61de65c17f0b55fdc43de0cff4b2',NULL),
+(22,'challenge','e65d2421d5ffb210ea5a02d9249f0520/onboarding.html',4,NULL,'c06b87d8f6dbc6e205850e5a782a093cff256646',NULL),
+(23,'challenge','b0a99e4afb15ed9a9de7079eae91bffe/projects.html',4,NULL,'9a6a9b3220c0fbaf335e493545f3820c6b2262e7',NULL),
+(24,'challenge','9ae0a700335a0b21767aa9353620a3ee/rabbit.html',4,NULL,'56d23eada36167e7ed47824541815a91e64f8939',NULL),
+(25,'challenge','ec9b45a79dc50f881c8c7a71d7c46404/style.css',4,NULL,'1b9cb542c44caddb26b9f3becf3e8734468ec1f1',NULL),
+(26,'challenge','cf1c4cafd2037f6ebf64df4234e611ab/LZ-042.html',4,NULL,'544f9fa4070e625ab08f8364f05aeac9a4b6256a',NULL),
+(27,'challenge','254e8810665c87d475ee9e235816cf55/file_access.csv',5,NULL,'b5f43cdef5a51ca049528cadfa8e027f9fda79da',NULL),
+(28,'challenge','c24b98c92202b5243626d777e5c0b861/case_notes.txt',5,NULL,'8fdcec2ac41a402cd36fd9ba57e8f160c853bccd',NULL),
+(29,'challenge','9bc35bdaaca6fe7944d246ab288605e9/authentication.log',5,NULL,'e7c27b2a3f5983946cbb7bab447d924db23ab985',NULL),
+(30,'challenge','943eee00924c708c39413cafdbcdfdd8/SHA256SUMS.json',5,NULL,'d7315f50a2c75afe2076fa00c010d53705913436',NULL),
+(32,'challenge','abea47051b63069136722093c40a6dcd/rabbit_traffic1.pcap',7,NULL,'1fdf372333b646cb67789802e651445a11d3a069',NULL);
 /*!40000 ALTER TABLE `files` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -438,10 +447,10 @@ LOCK TABLES `flags` WRITE;
 /*!40000 ALTER TABLE `flags` DISABLE KEYS */;
 INSERT INTO `flags` VALUES
 (1,1,'static','FLAG{St3g4n0gr4phy_1s_Fun}',''),
-(2,2,'static','FLAG{stgae_0_inestigator_welcome}',''),
+(2,2,'static','FLAG{stage_0_investigator_welcome}',''),
 (3,3,'static','FLAG{liz4rd_c1ph3r}',''),
 (4,4,'static','FLAG{lz_042_0n_b0ard1ng}',''),
-(5,5,'static','FLAG{}',''),
+(5,5,'static','FLAG{l1z4rd_r4bb1t_1d_2026-08-01T09:42:18Z_CASE-ONB-2048}',''),
 (6,7,'static','FLAG{XFER-6F2A-ONB2048_rabbit_id.jpg_fish@badcomp.com}',''),
 (7,6,'static','FLAG{stale_gr0up_m3mb3rsh1p}','');
 /*!40000 ALTER TABLE `flags` ENABLE KEYS */;
@@ -475,24 +484,24 @@ CREATE TABLE `hints` (
 LOCK TABLES `hints` WRITE;
 /*!40000 ALTER TABLE `hints` DISABLE KEYS */;
 INSERT INTO `hints` VALUES
-(1,'standard',1,'**Inspect the file before assuming it is an ordinary photograph**',0,'{\"prerequisites\": []}','Hint 1 (No Penalty)'),
-(2,'standard',1,'**Look for tools designed to detect hidden data in files. Try using Steghide to inspect the image.**',10,'{\"prerequisites\": [1]}','Hint 2 (-10 points)'),
-(3,'standard',1,'**The extraction password is related to the scenario. Try rabbit.**',20,'{\"prerequisites\": [1, 2]}','Hint 3 (-20 points)'),
+(1,'standard',1,'**Inspect the file before assuming it is an ordinary photograph**',0,'{\"prerequisites\": []}','Hint 1 (No deduction)'),
+(2,'standard',1,'**Look for tools designed to detect hidden data in files. Try using Steghide to inspect the image.**',2,'{\"prerequisites\": [1]}','Hint 2 (-2 points)'),
+(3,'standard',1,'**The extraction password is related to the scenario. Try rabbit.**',6,'{\"prerequisites\": [1, 2]}','Hint 3 (-6 points)'),
 (4,'standard',4,'Start by investigating information about Lizard in the employee directory.\n\n',0,'{\"prerequisites\": []}','Hint 1 (No deduction)'),
-(5,'standard',4,'Investigate project and employee relationships. Look for links between Lizard, Rabbit, and past projects.\n',30,'{\"prerequisites\": [4]}','Hint 2 '),
-(6,'standard',4,'Look for Rabbit\'s first working day and system introduction. Lizard\'s employee ID will lead you to a hidden record page.',40,'{\"prerequisites\": [4, 5]}',' Hint 3'),
+(5,'standard',4,'Investigate project and employee relationships. Look for links between Lizard, Rabbit, and past projects.\n',6,'{\"prerequisites\": [4]}','Hint 2 (-6)'),
+(6,'standard',4,'Look for Rabbit\'s first working day and system introduction. Lizard\'s employee ID will lead you to a hidden record page.',10,'{\"prerequisites\": [4, 5]}','Hint 3 (-10)'),
 (7,'standard',3,'The message uses a common text encoding.\n',0,'{\"prerequisites\": []}','Hint 1 (No deduction)'),
-(8,'standard',3,'CyberChef contains a Base64 decode operation.\n',20,'{\"prerequisites\": [7]}','Hint 2'),
-(9,'standard',3,' After decoding, try a classical Caesar shift.',30,'{\"prerequisites\": [7, 8]}','Hint 3'),
+(8,'standard',3,'CyberChef contains a Base64 decode operation.\n',4,'{\"prerequisites\": [7]}','Hint 2 (-4)'),
+(9,'standard',3,' After decoding, try a classical Caesar shift.',8,'{\"prerequisites\": [7, 8]}','Hint 3 (-8)'),
 (10,'standard',5,'Start with file_access.csv and locate the row containing rabbit_id.jpg.\n',0,'{\"prerequisites\": []}','Hint 1 (No deductions)'),
-(11,'standard',5,'Check the user, action, timestamp, and case_id in that row.\n',10,'{\"prerequisites\": [10]}','Hint 2'),
-(12,'standard',5,'Cross-check the timestamp and user in authentication.log.',20,'{\"prerequisites\": [10, 11]}','Hint 3'),
-(13,'standard',6,'You are logging into a seperate challege box',0,'{\"prerequisites\": []}','Hint 1'),
-(14,'standard',6,'Linux groups can provide access to files and directories. Check the investigator account\'s sudo permissions.\n',40,'{\"prerequisites\": [13]}','Hint 2'),
-(15,'standard',6,'Look for a group related to an older project. Use sudo -u lizard to run commands as Lizard and search for files owned by that group.',45,'{\"prerequisites\": [13, 14]}',' Hint 3'),
+(11,'standard',5,'Check the user, action, timestamp, and case_id in that row.\n',8,'{\"prerequisites\": [10]}','Hint 2 (-8)'),
+(12,'standard',5,'Cross-check the timestamp and user in authentication.log.',12,'{\"prerequisites\": [10, 11]}','Hint 3 (-12)'),
+(13,'standard',6,'You are logging into a seperate challege box',0,'{\"prerequisites\": []}','Hint 1 (No deduction)'),
+(14,'standard',6,'Linux groups can provide access to files and directories. Check the investigator account\'s sudo permissions.\n',10,'{\"prerequisites\": [13]}','Hint 2 (-10)'),
+(15,'standard',6,'Look for a group related to an older project. Use sudo -u lizard to run commands as Lizard and search for files owned by that group.',14,'{\"prerequisites\": [13, 14]}',' Hint 3 (-14)'),
 (16,'standard',7,'Start by checking the conversations and endpoints in Wireshark.\n',0,'{\"prerequisites\": []}','Hint 1 (No deduction)'),
-(17,'standard',7,'Look for the TCP session involving the unusual external test-network address and port 8088.\n',45,'{\"prerequisites\": [16]}','Hint 2'),
-(18,'standard',7,'Select a packet from that conversation, then use Follow > TCP Stream. Inspect the HTTP-like request headers and body for the transfer evidence.',45,'{\"prerequisites\": [16, 17]}',' Hint 3');
+(17,'standard',7,'Look for the TCP session involving the unusual external test-network address and port 8088.\n',12,'{\"prerequisites\": [16]}','Hint 2 (-12)'),
+(18,'standard',7,'Select a packet from that conversation, then use Follow > TCP Stream. Inspect the HTTP-like request headers and body for the transfer evidence.',16,'{\"prerequisites\": [16, 17]}',' Hint 3 (-16)');
 /*!40000 ALTER TABLE `hints` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -649,7 +658,13 @@ CREATE TABLE `solves` (
 LOCK TABLES `solves` WRITE;
 /*!40000 ALTER TABLE `solves` DISABLE KEYS */;
 INSERT INTO `solves` VALUES
-(1,2,3,NULL);
+(1,2,3,NULL),
+(2,1,3,NULL),
+(4,3,3,NULL),
+(5,4,3,NULL),
+(7,5,3,NULL),
+(8,6,3,NULL),
+(9,7,3,NULL);
 /*!40000 ALTER TABLE `solves` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -676,7 +691,7 @@ CREATE TABLE `submissions` (
   CONSTRAINT `submissions_ibfk_1` FOREIGN KEY (`challenge_id`) REFERENCES `challenges` (`id`) ON DELETE CASCADE,
   CONSTRAINT `submissions_ibfk_2` FOREIGN KEY (`team_id`) REFERENCES `teams` (`id`) ON DELETE CASCADE,
   CONSTRAINT `submissions_ibfk_3` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -686,7 +701,15 @@ CREATE TABLE `submissions` (
 LOCK TABLES `submissions` WRITE;
 /*!40000 ALTER TABLE `submissions` DISABLE KEYS */;
 INSERT INTO `submissions` VALUES
-(1,2,3,NULL,'172.18.0.1','FLAG{stgae_0_inestigator_welcome}','correct','2026-10-11 06:50:48.325849');
+(1,2,3,NULL,'172.18.0.1','FLAG{stgae_0_inestigator_welcome}','correct','2026-10-11 06:50:48.325849'),
+(2,1,3,NULL,'192.168.188.130','FLAG{St3g4n0gr4phy_1s_Fun}','correct','2026-11-27 18:49:19.004047'),
+(3,3,3,NULL,'192.168.188.130','flag{liz4rd_c1ph3r}','incorrect','2026-11-27 18:50:40.608246'),
+(4,3,3,NULL,'192.168.188.130','FLAG{liz4rd_c1ph3r}','correct','2026-11-27 18:51:12.035306'),
+(5,4,3,NULL,'192.168.188.130','FLAG{lz_042_0n_b0ard1ng}','correct','2026-11-27 18:52:42.198517'),
+(6,5,3,NULL,'192.168.188.130','FLAG{liz4rd_r4bb1t_1d_2026-08-01T09:42:18Z_CASE-ONB-2048}','incorrect','2026-11-27 18:54:41.942802'),
+(7,5,3,NULL,'192.168.188.130','FLAG{l1z4rd_r4bb1t_1d_2026-08-01T09:42:18Z_CASE-ONB-2048}','correct','2026-11-27 18:54:59.767261'),
+(8,6,3,NULL,'192.168.188.130','FLAG{stale_gr0up_m3mb3rsh1p}','correct','2026-11-27 19:02:22.382651'),
+(9,7,3,NULL,'192.168.188.130','FLAG{XFER-6F2A-ONB2048_rabbit_id.jpg_fish@badcomp.com}','correct','2026-11-28 00:45:10.560485');
 /*!40000 ALTER TABLE `submissions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -833,7 +856,7 @@ CREATE TABLE `tracking` (
   PRIMARY KEY (`id`),
   KEY `tracking_ibfk_1` (`user_id`),
   CONSTRAINT `tracking_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -850,7 +873,13 @@ INSERT INTO `tracking` VALUES
 (5,NULL,'172.18.0.1',3,'2026-10-11 08:28:00.043305',NULL),
 (6,NULL,'172.18.0.1',1,'2026-10-11 10:03:13.926207',NULL),
 (7,'challenges.open','172.18.0.1',3,'2026-10-11 06:50:21.430126',2),
-(8,NULL,'192.168.188.130',3,'2026-10-11 10:04:43.534383',NULL);
+(8,NULL,'192.168.188.130',3,'2026-11-28 01:21:23.843724',NULL),
+(9,NULL,'172.19.0.1',1,'2026-11-28 02:08:32.292311',NULL),
+(10,'challenges.open','192.168.188.130',3,'2026-11-27 18:49:27.849520',3),
+(11,'challenges.open','192.168.188.130',3,'2026-11-27 18:51:16.285400',4),
+(12,'challenges.open','192.168.188.130',3,'2026-11-27 18:52:51.334823',5),
+(13,'challenges.open','192.168.188.130',3,'2026-11-27 18:55:09.017825',6),
+(14,'challenges.open','192.168.188.130',3,'2026-11-27 19:02:31.902808',7);
 /*!40000 ALTER TABLE `tracking` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -873,7 +902,7 @@ CREATE TABLE `unlocks` (
   KEY `unlocks_ibfk_2` (`user_id`),
   CONSTRAINT `unlocks_ibfk_1` FOREIGN KEY (`team_id`) REFERENCES `teams` (`id`) ON DELETE CASCADE,
   CONSTRAINT `unlocks_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -883,7 +912,12 @@ CREATE TABLE `unlocks` (
 LOCK TABLES `unlocks` WRITE;
 /*!40000 ALTER TABLE `unlocks` DISABLE KEYS */;
 INSERT INTO `unlocks` VALUES
-(1,3,NULL,1,'2026-10-10 17:02:50.704132','hints');
+(1,3,NULL,1,'2026-10-10 17:02:50.704132','hints'),
+(2,3,NULL,13,'2026-11-27 18:57:23.812653','hints'),
+(3,3,NULL,14,'2026-11-27 18:57:28.828877','hints'),
+(4,3,NULL,15,'2026-11-27 18:57:58.658631','hints'),
+(5,3,NULL,4,'2026-11-28 01:21:18.782623','hints'),
+(6,3,NULL,5,'2026-11-28 01:21:23.873954','hints');
 /*!40000 ALTER TABLE `unlocks` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -946,4 +980,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-10-11 10:23:46
+-- Dump completed on 2026-11-28  2:28:15

@@ -1,6 +1,8 @@
 FROM ubuntu:22.04
 
-RUN apt-get update && apt-get install -y \
+RUN sed -i 's|http://archive.ubuntu.com|https://archive.ubuntu.com|g' /etc/apt/sources.list \
+    && sed -i 's|https://security.ubuntu.com|https://security.ubuntu.com|g' /etc/apt/sources.list \
+    && apt-get update && apt-get install -y \
     openssh-server \
     sudo \
     && mkdir /var/run/sshd

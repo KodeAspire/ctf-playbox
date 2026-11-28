@@ -1,15 +1,17 @@
 services:
   ctfd:
    image: ctfd/ctfd:3.8.8
+   user: root
    restart: unless-stopped
    ports:
      - "8000:8000"
    environment:
      - DATABASE_URL=mysql+pymysql://ctfd:ctfd@db/ctfd
      - REDIS_URL=redis://cache:6379
-     - UPLOAD_FOLDER=/var/lib/ctfd/uploads
+     - UPLOAD_FOLDER=/var/uploads
    volumes:
      - ctfd-data:/var/lib/ctfd
+     - ./ctfd-uploads:/var/uploads
    depends_on:
      - db 
      - cache
@@ -45,7 +47,7 @@ services:
       - ctfdnet
     entrypoint: >
       sh -c "
-        if ! mariadb -h db -u root -pctfd -e 'SELECT 1 FROM ctfd,users LIMIT 1' 2>/dev/null; then
+        if ! mariadb -h db -u root -pctfd -e 'SELECT 1 FROM ctfd.users LIMIT 1' 2>/dev/null; then
           echo '[*] Empty database detected. Loading seed.sql...';
           mariadb -h db -u root -pctfd ctfd < /seed.sql;
           echo '[+] Seed loaded.';
@@ -84,6 +86,7 @@ services:
 
 volumes:
    ctfd-data:
+   ctfd-uploads:
    db-data:
    cache-data:
 
