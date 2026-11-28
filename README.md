@@ -50,7 +50,7 @@ Click Register and create an account. You will be dropped into the first stage.
 ## :globe_with_meridians: Services
 
 | Service | Network	| Purpose | Port |
-
+| --- | --- | --- | --- |
 |ctfd | ctfdnet | CTF platform | 8000 (host) |
 
 | db | ctfdnet | MariaDB (challenges, users, flags) | internal |
