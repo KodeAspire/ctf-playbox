@@ -1,34 +1,34 @@
-# Operation Rabbit - Play Box
+# :detective: Operation Rabbit - Play Box
 
-A Capture The Flag (CTF) Play Box designed as part of Module IE3132 - Penetration Testing, Assignment: CTF Play Box Implementation
-
-
-## Overview
-
-This CTF follows the story of investigating Ms. Rabbit, the replacement manager to Mr. Fish O' Nile, being unable to 
-log in to her company account. The challenge follows six stages with increasing 
+A fully containerized Capture The Flag (CTF) Play Box designed as part of Module IE3132 - Penetration Testing, Assignment: CTF Play Box Implementation
 
 
-## Team
+## :mg Overview
 
-1. Dissanayake D.M.K.H (IT24102109) - Platform architecture and network topology design. Deployment plan development
-2. Fernando S.K (IT24100860) - Challenge Stages 2, 3, 5
-3. Thaveesha L.H.K (IT24100368) - Challenge Stage 1, 4, 6
-4. Santhilani W.M.K (IT24101240) - Testing criteria, analysis of risks and limitations of projects
+This CTF follows the story of investigating Ms. Rabbit, the replacement manager to Mr. Fish O' Nile, being unable to log in to her company account. The challenge follows six stages with increasing difficulty, guiding the player through a digital forensics and pen testing narrative. 
+
+
+## Authors & Contributions
+
+1. Dissanayake D.M.K.H - Platform architecture and network topology design. Deployment plan development and security automation scripting
+2. Fernando S.K - Challenge Stages 2, 3, 5 development
+3. Thaveesha L.H.K - Challenge Stage 1, 4, 6 development
+4. Santhilani W.M.K - Testing criteria, analysis of risks and limitations of projects
 
 
 ## Live Playthrough (Local)
 
 The box is designed to be deployed locally by anyone with Docker.
 
-# bash
+# Clone the repository
 git clone https://github.com/KodeAspire/ctf-playbox.git
 cd ctf-playbox
+
+# Start the entire environment
 docker compose up -d
 
-# Wait ~30 seconds for initialization, then open:
-
-CTF Platform: http://localhost:8000
+Admin Side - Navigate to http://localhost:8000 in your browser to access the CTFd platform
+Player Side - check IP address of your machine. Navigate to http://<ip>:8000 in browser to access the CTFd platform
 
 ## Requirements
 
@@ -69,9 +69,8 @@ The Stage 3 intranet server cannot reach the platform.
 Even if a player fully compromises the challenge container, they cannot pivot to the CTF platform.
 Firewall
 
-## The Ubuntu VM uses UFW to restrict inbound traffic.
+## Host Firewall (UFW) to restrict inbound traffic.
 
-bash
 sudo ufw status
 Expected rules:
 
@@ -98,132 +97,46 @@ Six stages across six cybersecurity domains, with a shared narrative.
 
 Stages unlock sequentially. Each flag is formatted as FLAG{...}.
 
-## Reset / Recovery
+## Administration & Automation Scripts
 
-Two reset scripts are included at the repository root.
+This repository contains built-in Bash automation scripts for platform management and health checks.
 
-## Full platform reset
+./reset-all.sh - Wipe all data and restore the CTF from the seed .sql
+./reset-stage5.sh - Rebuilds only the Stage 5 challenge container without affecting player scores
+./verify-deployment.sh - A health check that tests: 
+    Container statuses
+    CTFd HTTP reachability.
+    SSH and Nginx port availability.
+    Database seeding status.
+    Network isolation (conforms Stage 5 cannot resolve the CTFd container)
 
-Wipes all data (users, scores, submissions) and restores the CTF from the seed.
+## Troubleshooting
 
-bash
-./reset-all.sh
-Equivalent to:
+Port already in use (8000, 8080, 2222)
+Stop the conflicting service on your host machine, or modify the published ports in docker-compose.yml
 
-bash
-docker compose down -v
-docker compose up -d
-Stage 5 container reset
+### CTFd shows the Setup Wizard instead of challenges
+The database did not seed correctly. Check logs.
 
-Rebuilds only the Stage 5 challenge container. Player scores and CTFd state are preserved.
-
-bash
-./reset-stage5.sh
-Equivalent to:
-
-bash
-docker compose up -d --force-recreate --build stage5-linux
-Verification
-
-A deployment verification script is included:
-
-bash
-./verify-deployment.sh
-It checks:
-
-## Container status
-CTFd reachability (HTTP)
-Stage 5 SSH port availability
-Stage 3 intranet port availability
-Database seed status (user count)
-Isolation — confirms the Stage 5 container cannot resolve ctfd
-UFW rules
-Directory Structure
-
-
-## Manual Deployment Notes
-
-First-time setup
-
-The very first docker compose up -d will:
-
-Start MariaDB and wait for it to become healthy.
-Run the db-seed service, which loads seed.sql if the database is empty.
-Start Redis.
-Start CTFd once the seed is complete.
-Build and start the Stage 5 challenge container.
-Start the Stage 3 intranet server.
-Total startup time on a fresh machine: 30–60 seconds.
-
-## Stopping the box
-
-bash
-docker compose down
-Stopping and clearing data
-
-bash
-docker compose down -v
-The next up will re-seed from seed.sql.
-
-## Viewing logs
-
-bash
-docker compose logs -f <service>
-Example:
-
-bash
-docker compose logs -f ctfd
-Troubleshooting
-
-Port already in use
-
-If port 8000, 8080, or 2222 is already bound on the host, either stop the conflicting service or change the published port in docker-compose.yml.
-
-CTFd shows the setup wizard instead of challenges
-
-The database did not seed. Check:
-
-bash
 docker compose logs db-seed
-If it says "database already populated" but you expected a fresh CTF, run:
 
-bash
-docker compose down -v
-docker compose up -d
-Stage 5 SSH connection refused
+If you need to force a fresh seed, run docker compose down -v and then docker compose up -d.
 
-Check that the container is running:
+If write access is not properly received by CTFd service, 
 
-bash
-docker compose ps
-docker compose logs stage5-linux
-Then retry:
+docker compose restart ctfd 
 
-bash
-ssh investigator@localhost -p 2222
-Uploads hang in CTFd
+## Security Controls Implemented 
 
-The CTFd service requires write access to /var/lib/ctfd/uploads inside the container. This is handled by the user: root directive in docker-compose.yml. If uploads still fail, restart the container:
+Network Isolation: Separate Docker bridge networks (ctfdnet / challnet).
 
-bash
-docker compose restart ctfd
-Firewall blocking access from Kali VM
+Host Firewall: UFW restricts host-level exposure.
 
-## Ensure UFW has rules for ports 8000, 8080, and 2222:
+Authentication: Role-based access (admin/player) via CTFd.
 
-bash
-sudo ufw allow 8000/tcp
-sudo ufw allow 8080/tcp
-sudo ufw allow 2222/tcp
-Security Model
+Evidence Integrity: SHA-256 hash manifests provided to players for forensics stages.
 
-## Control	Implementation
-Network isolation	Separate Docker bridge networks (ctfdnet / challnet)
-Host firewall	UFW — only required ports exposed
-CTFd authentication	Role-based (admin / player), public registration enabled
-Flag validation	Platform-based (CTFd submissions table)
-Stage 5 privilege separation	Low-privilege investigator account; escalation limited to sudo -u lizard
-Evidence integrity (Stage 4)	SHA-256 hash manifest provided to players
+Privilege Separation: Challenge containers run with limited privileges (e.g., a low-privilege investigator user in Stage 5).
 
 ## Acknowledgments
 
@@ -234,7 +147,7 @@ Nginx — static intranet server
 Steghide — steganography tool (used to embed Stage 1 payload)
 Wireshark — packet capture analysis (Stage 6)
 Autopsy — used to generate Stage 4 forensics evidence
-Challenge development and content by Group 39. Platform, architecture, and infrastructure by Member 1.
+Challenge development and content by Group 39. Platform, architecture, and infrastructure by Member 
 
 
 
